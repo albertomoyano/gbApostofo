@@ -1,0 +1,26 @@
+/* ESTILO DEL VISOR gbApostrofo
+   DERIVADO DE base.css Y adwaita.css DE APOSTROPHE 2.6.3
+   (C) 2022 MANUEL GENOVÉS Y COLABORADORES, LICENCIA GPL-3.0.
+   ADAPTADO AL SUBCONJUNTO CSS DE QTextDocument: VARIABLES var() SUSTITUIDAS
+   POR SUS VALORES, SIN max-width, SIN border-left EN CITAS, SIN nth-child. */
+body { color: #2e3436; background-color: #f6f5f4; font-family: "IBM Plex Sans", sans-serif; font-size: 16px; line-height: 150%; }
+a { color: #0d71de; text-decoration: none; }
+p { margin-top: 0; margin-bottom: 10px; }
+h1, h2, h3, h4, h5, h6 { font-weight: 600; margin-top: 24px; margin-bottom: 16px; line-height: 125%; }
+h1 { font-size: 32px; }
+h2 { font-size: 24px; }
+h3 { font-size: 20px; }
+h4 { font-size: 16px; }
+h5 { font-size: 14px; }
+h6 { font-size: 13px; color: #747e85; }
+blockquote { color: #747e85; margin-top: 0; margin-bottom: 16px; margin-left: 16px; margin-right: 16px; }
+ul, ol { margin-top: 0; margin-bottom: 16px; }
+code { font-family: "IBM Plex Mono", monospace; font-size: 14px; background-color: #edeeef; }
+pre { font-family: "IBM Plex Mono", monospace; font-size: 14px; background-color: #edeeef; margin-bottom: 16px; }
+table { border-collapse: collapse; border-color: #d6d8da; margin-bottom: 16px; }
+th { font-weight: 600; text-align: left; padding: 6px 13px; border: 1px solid #d6d8da; }
+td { padding: 6px 13px; border: 1px solid #d6d8da; }
+hr { background-color: #d8dadd; height: 4px; }
+/* QTextDocument NO APLICA padding NI margin AL body: EL MARGEN LATERAL VA EN CADA BLOQUE */
+p, h1, h2, h3, h4, h5, h6, ul, ol, pre, table, hr { margin-left: 20px; margin-right: 20px; }
+blockquote { margin-left: 36px; margin-right: 36px; }

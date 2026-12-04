@@ -1,0 +1,29 @@
+' Gambas module file
+
+' gbApostrofo — VISOR DE ARCHIVOS MARKDOWN
+' Copyright (C) 2026 Alberto Moyano
+' LICENCIA GPL-3.0 (VER COPYING). EL ESTILO DERIVA DE APOSTROPHE (GPL-3.0).
+'
+' USO:
+'   gbApostrofo [archivo.md]
+
+' ============================================
+' Función   : Main
+' Propósito : Punto de entrada; abre la ventana del visor y, si se pasó una ruta, la carga
+' Parámetros: (ninguno)
+' Retorna   : (nada)
+' ============================================
+Public Sub Main()
+
+  Dim sRuta As String
+
+  ' --- 1. Validación de entrada ---
+  ' EL ÍNDICE 0 ES LA RUTA DEL PROGRAMA; EL PRIMER ARGUMENTO REAL ES EL .md
+  If Application.Args.Count > 1 Then sRuta = Application.Args[1]
+
+  ' --- 2. Operación principal ---
+  FVisor.Show
+  ' SIN ARGUMENTO LA VENTANA QUEDA VACÍA Y SE ABRE CON Ctrl+O
+  If sRuta Then FVisor.Abrir(sRuta)
+
+End

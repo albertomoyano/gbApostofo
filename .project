@@ -1,0 +1,28 @@
+# Gambas Project File 3.0
+Title=gbApostrofo
+Startup=MMain
+Version=0.1.1
+Component=gb.image
+Component=gb.qt6
+Component=gb.qt6.ext
+StartupEnvironment=GB_GUI=qt.qt6
+StartupEnvironment=GB_GUI_DARK_THEME=0
+StartupEnvironment=GTK_THEME=Adwaita
+StartupEnvironment=QT_STYLE_OVERRIDE=Fusion
+Description="Visor de archivos Markdown: convierte con cmark-gfm y muestra el resultado en un TextEdit."
+TabSize=2
+Language=es
+Maintainer=alberto
+Vendor=alberto moyano
+Address=alberto.alejandro.moyano@gmail.com
+Url=https://github.com/albertomoyano/gbtexpublisher
+License=GPL-3.0
+PackageName=gbapostrofo-0.1.1
+PackageLastVersion="0.1.1"
+Packager=1
+Systems=ubuntu
+SameDependencies=1
+SameFiles=1
+Menus=ubuntu:"Applications/Editors"
+Groups=ubuntu:"editors"
+ExtraDependencies=*:"cmark-gfm\t\t"

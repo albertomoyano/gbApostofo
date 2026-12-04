@@ -1,0 +1,96 @@
+' Gambas class file
+
+Private $sArchivo As String
+
+' ============================================
+' Función   : Abrir
+' Propósito : Carga un archivo Markdown en el visor y lo deja como archivo actual
+' Parámetros: sRuta As String — ruta del .md
+' Retorna   : (nada)
+' ============================================
+Public Sub Abrir(sRuta As String)
+
+  ' --- 1. Inicialización ---
+  ' EN GAMBAS LAS RUTAS RELATIVAS APUNTAN DENTRO DEL PROYECTO: UNA RUTA RELATIVA
+  ' DE LA LÍNEA DE ÓRDENES SE RESUELVE CONTRA EL DIRECTORIO DE TRABAJO DEL SHELL
+  If Left(sRuta) <> "/" Then sRuta = Env["PWD"] &/ sRuta
+  $sArchivo = sRuta
+
+  ' --- 2. Operación principal ---
+  Me.Title = File.Name($sArchivo) & " — gbApostrofo"
+  txaVisor.RichText = MConversor.ConvertirArchivo($sArchivo)
+
+  ' --- 3. Procesamiento del resultado ---
+  ' AL CARGAR, EL CURSOR PUEDE QUEDAR FUERA DEL INICIO: SE VUELVE ARRIBA
+  txaVisor.Pos = 0
+  txaVisor.EnsureVisible
+
+End
+
+' ============================================
+' Función   : Recargar
+' Propósito : Vuelve a convertir el archivo actual conservando la posición de lectura
+' Parámetros: (ninguno)
+' Retorna   : (nada)
+' ============================================
+Public Sub Recargar()
+
+  Dim iScrollY As Integer
+
+  ' --- 1. Validación de entrada ---
+  If Not $sArchivo Then Return
+
+  ' --- 2. Operación principal ---
+  iScrollY = txaVisor.ScrollY
+  txaVisor.RichText = MConversor.ConvertirArchivo($sArchivo)
+
+  ' --- 3. Procesamiento del resultado ---
+  ' SE RESTITUYE EL DESPLAZAMIENTO PARA NO PERDER EL LUGAR AL EDITAR EL .md EN OTRO PROGRAMA
+  txaVisor.ScrollY = iScrollY
+
+End
+
+' ============================================
+' Función   : mnuAbrir_Click
+' Propósito : Pide un archivo Markdown con el diálogo estándar y lo carga
+' Parámetros: (ninguno)
+' Retorna   : (nada)
+' ============================================
+Public Sub mnuAbrir_Click()
+
+  ' --- 1. Inicialización ---
+  Dialog.Title = "Abrir archivo Markdown"
+  Dialog.Filter = ["*.md;*.markdown", "Markdown", "*", "Todos los archivos"]
+  ' SE ARRANCA EN LA CARPETA DEL ARCHIVO ACTUAL, SI LO HAY
+  If $sArchivo Then Dialog.Path = File.Dir($sArchivo) & "/"
+
+  ' --- 2. Operación principal ---
+  ' OpenFile DEVUELVE True SI EL USUARIO CANCELA
+  If Dialog.OpenFile() Then Return
+  Abrir(Dialog.Path)
+
+End
+
+' ============================================
+' Función   : mnuRecargar_Click
+' Propósito : Recarga el archivo actual (F5)
+' Parámetros: (ninguno)
+' Retorna   : (nada)
+' ============================================
+Public Sub mnuRecargar_Click()
+
+  Recargar()
+
+End
+
+' ============================================
+' Función   : mnuSalir_Click
+' Propósito : Cierra el visor (Ctrl+Q)
+' Parámetros: (ninguno)
+' Retorna   : (nada)
+' ============================================
+Public Sub mnuSalir_Click()
+
+  Me.Close
+
+End

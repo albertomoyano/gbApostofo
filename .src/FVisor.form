@@ -1,0 +1,34 @@
+# Gambas Form File 3.0
+
+{ Form Form
+  MoveScaled(0,0,106.6667,77.2222)
+  Expand = True
+  Text = ("gbApostrofo")
+  Arrangement = Arrange.Fill
+  Spacing = True
+  Margin = True
+  Padding = 4
+  { mnuArchivo Menu
+    Text = Shortcut(("Archivo"), "A")
+    { mnuAbrir Menu
+      Text = Shortcut(("Abrir"), "A") & "..."
+      Shortcut = "Ctrl+O"
+    }
+    { mnuRecargar Menu
+      Text = Shortcut(("Recargar"), "R")
+      Shortcut = "F5"
+    }
+    { mnuSep1 Menu
+    }
+    { mnuSalir Menu
+      Text = Shortcut(("Salir"), "S")
+      Shortcut = "Ctrl+Q"
+    }
+  }
+  { txaVisor TextEdit
+    MoveScaled(2,2,77,48)
+    ReadOnly = True
+    Wrap = True
+    ScrollBar = Scroll.Vertical
+  }
+}

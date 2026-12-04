@@ -1,0 +1,60 @@
+' Gambas module file
+
+' CONVERSIÓN MARKDOWN -> HTML CON cmark-gfm Y ARMADO DEL DOCUMENTO PARA TextEdit
+
+Private Const PROGRAMA As String = "cmark-gfm"
+
+Private $sCss As String
+
+' ============================================
+' Función   : ConvertirArchivo
+' Propósito : Convierte un .md a un documento HTML completo, con el estilo incrustado
+' Parámetros: sRuta As String — ruta absoluta del archivo Markdown
+' Retorna   : String — documento HTML listo para TextEdit.RichText
+' ============================================
+Public Function ConvertirArchivo(sRuta As String) As String
+
+  Dim sFragmento As String
+
+  ' --- 1. Validación de entrada ---
+  If Not Exist(sRuta) Then Return Envolver(Aviso("No existe el archivo «" & sRuta & "»."))
+  ' SIN ESTA COMPROBACIÓN, Exec LANZA EL ERROR #45 Y ABORTA LA APLICACIÓN
+  If Not System.Exist(PROGRAMA) Then Return Envolver(Aviso("No se encontró el programa «" & PROGRAMA & "». Instalarlo con: sudo apt install " & PROGRAMA))
+
+  ' --- 2. Operación principal ---
+  ' --unsafe DEJA PASAR EL HTML CRUDO DEL .md; LAS EXTENSIONES SON LAS DE GFM
+  Exec [PROGRAMA, "--unsafe", "-e", "table", "-e", "strikethrough", "-e", "autolink", "-e", "footnotes", "-e", "tasklist", sRuta] To sFragmento
+
+  ' --- 3. Retorno ---
+  Return Envolver(sFragmento)
+
+End
+
+' ============================================
+' Función   : Envolver
+' Propósito : Arma el documento HTML completo con la hoja de estilo incrustada
+' Parámetros: sFragmento As String — HTML del cuerpo
+' Retorna   : String — documento HTML
+' ============================================
+Private Function Envolver(sFragmento As String) As String
+
+  ' --- 1. Inicialización ---
+  ' TextEdit NO TIENE LoadCss: LA HOJA VA EN <style>; SE LEE UNA SOLA VEZ
+  If Not $sCss Then $sCss = File.Load("estilo.css")
+
+  ' --- 2. Retorno ---
+  Return "<!DOCTYPE html><html><head><meta charset=\"utf-8\"><style type=\"text/css\">" & $sCss & "</style></head><body>" & sFragmento & "</body></html>"
+
+End
+
+' ============================================
+' Función   : Aviso
+' Propósito : Da formato HTML a un mensaje de error para mostrarlo en el visor
+' Parámetros: sTexto As String — mensaje en texto plano
+' Retorna   : String — párrafo HTML
+' ============================================
+Private Function Aviso(sTexto As String) As String
+
+  Return "<p><b>" & Html(sTexto) & "</b></p>"
+
+End
