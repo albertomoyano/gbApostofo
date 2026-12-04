@@ -1,6 +1,7 @@
 # Gambas Project File 3.0
 Title=gbApostrofo
 Startup=MMain
+Icon=iconos/eye.svg
 Version=0.1.1
 Component=gb.image
 Component=gb.qt6
